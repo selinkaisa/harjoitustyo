@@ -331,3 +331,85 @@ main li p {
   border-radius: 0.75rem;
   text-align: left;
 }
+/* ---------- Sisältö keskelle ---------- */
+header {
+  justify-content: center;
+  text-align: center;
+}
+
+header nav {
+  flex: 0 1 auto;
+}
+
+header nav ul {
+  justify-content: center;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+main h1,
+main h2 {
+  text-align: center;
+}
+
+main h2 {
+  margin-top: 2.5rem;
+}
+
+main p,
+main form,
+main [role="alert"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Taulukot ---------- */
+table {
+  width: 100%;
+  max-width: 44rem;
+  margin: 1.5rem auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+caption {
+  caption-side: top;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.85rem 1.25rem;
+  text-align: left;
+  border-top: 1px solid var(--border);
+}
+
+thead th {
+  background: var(--header-bg);
+}
+
+tbody th {
+  width: 40%;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+
+@media (max-width: 30rem) {
+  th,
+  td {
+    padding: 0.65rem 0.75rem;
+  }
+}
