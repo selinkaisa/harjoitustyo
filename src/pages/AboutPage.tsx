@@ -6,7 +6,7 @@ export function AboutPage() {
       <p>
         Elokuvasivusto on opiskelijaprojekti. Sivustolla voi hakea elokuvia,
         tutustua niiden tietoihin ja tallentaa kiinnostavat elokuvat omalle
-        lukulistalle. Lukulista säilyy tilillesi, kun kirjaudut sisään.
+        katsomislistalle. Katsomislista säilyy tilillesi, kun kirjaudut sisään.
       </p>
 
       <h2>Tietolähde</h2>

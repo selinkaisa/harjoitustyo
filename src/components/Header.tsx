@@ -9,7 +9,7 @@ type HeaderProps = {
 
 const items: { id: View; label: string }[] = [
   { id: 'search', label: 'Haku' },
-  { id: 'watchlist', label: 'Lukulista' },
+  { id: 'watchlist', label: 'Katsomislista' },
   { id: 'about', label: 'Tietoja' },
   { id: 'reports', label: 'Raportit' },
 ]
