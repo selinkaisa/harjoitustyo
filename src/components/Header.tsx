@@ -1,4 +1,4 @@
-export type View = 'search' | 'watchlist' | 'about'
+export type View = 'search' | 'watchlist' | 'about' | 'reports'
 
 type HeaderProps = {
   current: View
@@ -11,6 +11,7 @@ const items: { id: View; label: string }[] = [
   { id: 'search', label: 'Haku' },
   { id: 'watchlist', label: 'Lukulista' },
   { id: 'about', label: 'Tietoja' },
+  { id: 'reports', label: 'Raportit' },
 ]
 
 export function Header({ current, onNavigate, userEmail, onLogout }: HeaderProps) {
@@ -19,7 +20,7 @@ export function Header({ current, onNavigate, userEmail, onLogout }: HeaderProps
       <a href="#main-content">Siirry sisältöön</a>
 
       <nav aria-label="Päävalikko">
-        <ul style={{ display: 'flex', gap: '0.5rem', listStyle: 'none', padding: 0 }}>
+        <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', listStyle: 'none', padding: 0 }}>
           {items.map((item) => (
             <li key={item.id}>
               <button

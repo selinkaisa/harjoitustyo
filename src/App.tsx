@@ -12,6 +12,7 @@ import { Header, type View } from './components/Header'
 import { SearchPage } from './pages/SearchPage'
 import { WatchlistPage } from './pages/WatchlistPage'
 import { AboutPage } from './pages/AboutPage'
+import { ReportsPage } from './pages/ReportsPage'
 import { type Movie } from './types/Movie'
 
 function App() {
@@ -127,6 +128,7 @@ function App() {
         )}
 
         {view === 'about' && <AboutPage />}
+        {view === 'reports' && <ReportsPage />}
       </main>
     </>
   )
