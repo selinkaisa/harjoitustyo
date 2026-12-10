@@ -10,14 +10,13 @@ import { getFirestore } from "firebase/firestore";
 
 import firebaseConfig from "./firebaseConfig";
 
-// Alustetaan Firebase-sovellus
+
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
-// Kirjautuminen ja tietokanta
+
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Kirjautuminen
 export const loginWithEmail = async (
   email: string,
   password: string
@@ -26,7 +25,7 @@ export const loginWithEmail = async (
   return result.user;
 };
 
-// Rekisteröityminen
+
 export const registerWithEmail = async (
   email: string,
   password: string
@@ -35,7 +34,7 @@ export const registerWithEmail = async (
   return result.user;
 };
 
-// Uloskirjautuminen
+
 export const logout = async (): Promise<void> => {
   await signOut(auth);
 };

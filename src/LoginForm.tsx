@@ -39,7 +39,8 @@ function LoginForm() {
   };
 
   return (
-    <div>
+    <main className="login-page">
+      <h1>Elokuvasivusto</h1>
       <h2>Kirjaudu sisään</h2>
 
       <form onSubmit={handleLogin}>
@@ -48,6 +49,7 @@ function LoginForm() {
           <input
             id="email"
             type="email"
+            autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -59,13 +61,14 @@ function LoginForm() {
           <input
             id="password"
             type="password"
+            autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
           />
         </div>
 
-        {error && <p>{error}</p>}
+        {error && <p role="alert">{error}</p>}
 
         <button type="submit" disabled={loading}>
           {loading ? "Kirjaudutaan..." : "Kirjaudu"}
@@ -75,7 +78,7 @@ function LoginForm() {
           {loading ? "Odota..." : "Luo käyttäjätili"}
         </button>
       </form>
-    </div>
+    </main>
   );
 }
 

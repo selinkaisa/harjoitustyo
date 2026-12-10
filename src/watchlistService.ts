@@ -2,7 +2,7 @@ import { collection, doc, setDoc, deleteDoc, onSnapshot } from "firebase/firesto
 import { db } from "./authService";
 import { type Movie } from "./types/Movie";
 
-// Lukulista on osoitteessa users/{käyttäjän id}/watchlist/{elokuvan id}
+
 function watchlistCollection(uid: string) {
   return collection(db, "users", uid, "watchlist");
 }
@@ -10,7 +10,7 @@ function watchlistCollection(uid: string) {
 export async function addToWatchlist(uid: string, movie: Movie): Promise<void> {
   const ref = doc(db, "users", uid, "watchlist", String(movie.id));
 
-  // Tallennetaan vain tarvittavat kentät (Firestore ei salli undefined-arvoja)
+
   await setDoc(ref, {
     id: movie.id,
     title: movie.title,
@@ -25,7 +25,7 @@ export async function removeFromWatchlist(uid: string, movieId: number): Promise
   await deleteDoc(doc(db, "users", uid, "watchlist", String(movieId)));
 }
 
-// Seuraa lukulistaa reaaliajassa
+
 export function subscribeToWatchlist(
   uid: string,
   callback: (movies: Movie[]) => void

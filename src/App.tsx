@@ -8,22 +8,27 @@ import {
   removeFromWatchlist,
   subscribeToWatchlist,
 } from './watchlistService'
-import { MovieList } from './components/MovieList'
+import { Header, type View } from './components/Header'
+import { SearchPage } from './pages/SearchPage'
+import { WatchlistPage } from './pages/WatchlistPage'
+import { AboutPage } from './pages/AboutPage'
 import { type Movie } from './types/Movie'
 
 function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authLoading, setAuthLoading] = useState(true)
+  const [view, setView] = useState<View>('search')
 
   const [query, setQuery] = useState('')
   const [movies, setMovies] = useState<Movie[]>([])
   const [searching, setSearching] = useState(false)
-  const [error, setError] = useState('')
   const [searched, setSearched] = useState(false)
+  const [searchError, setSearchError] = useState('')
 
   const [watchlist, setWatchlist] = useState<Movie[]>([])
+  const [actionError, setActionError] = useState('')
 
-  // Seurataan kirjautumista
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser)
@@ -32,7 +37,7 @@ function App() {
     return () => unsubscribe()
   }, [])
 
-  // Seurataan kirjautuneen käyttäjän lukulistaa reaaliajassa
+
   useEffect(() => {
     if (!user) return
 
@@ -48,14 +53,14 @@ function App() {
     if (!query.trim()) return
 
     setSearching(true)
-    setError('')
+    setSearchError('')
 
     try {
       const results = await searchMovies(query.trim())
       setMovies(results)
       setSearched(true)
     } catch {
-      setError('Haku epäonnistui. Yritä uudelleen.')
+      setSearchError('Haku epäonnistui. Yritä uudelleen.')
     } finally {
       setSearching(false)
     }
@@ -63,19 +68,21 @@ function App() {
 
   async function handleAdd(movie: Movie) {
     if (!user) return
+    setActionError('')
     try {
       await addToWatchlist(user.uid, movie)
     } catch {
-      setError('Tallennus epäonnistui. Yritä uudelleen.')
+      setActionError('Tallennus epäonnistui. Yritä uudelleen.')
     }
   }
 
   async function handleRemove(movieId: number) {
     if (!user) return
+    setActionError('')
     try {
       await removeFromWatchlist(user.uid, movieId)
     } catch {
-      setError('Poisto epäonnistui. Yritä uudelleen.')
+      setActionError('Poisto epäonnistui. Yritä uudelleen.')
     }
   }
 
@@ -85,45 +92,43 @@ function App() {
   const savedIds = new Set(watchlist.map((movie) => movie.id))
 
   return (
-    <main>
-      <h1>Elokuvasivusto</h1>
-      <p>Kirjautunut: {user.email}</p>
-      <button type="button" onClick={logout}>Kirjaudu ulos</button>
-
-      <form onSubmit={handleSearch}>
-        <label htmlFor="search">Hae elokuvaa</label>
-        <input
-          id="search"
-          type="text"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Esim. Matrix"
-        />
-        <button type="submit" disabled={searching}>
-          {searching ? 'Haetaan...' : 'Hae'}
-        </button>
-      </form>
-
-      {error && <p role="alert">{error}</p>}
-
-      <h2>Hakutulokset</h2>
-      {searched && movies.length === 0 && <p>Ei hakutuloksia.</p>}
-      <MovieList
-        movies={movies}
-        savedIds={savedIds}
-        onAdd={handleAdd}
-        onRemove={handleRemove}
+    <>
+      <Header
+        current={view}
+        onNavigate={setView}
+        userEmail={user.email}
+        onLogout={logout}
       />
 
-      <h2>Oma lukulista</h2>
-      {watchlist.length === 0 && <p>Lukulistasi on tyhjä.</p>}
-      <MovieList
-        movies={watchlist}
-        savedIds={savedIds}
-        onAdd={handleAdd}
-        onRemove={handleRemove}
-      />
-    </main>
+      <main id="main-content" tabIndex={-1}>
+        {actionError && <p role="alert">{actionError}</p>}
+
+        {view === 'search' && (
+          <SearchPage
+            query={query}
+            onQueryChange={setQuery}
+            onSearch={handleSearch}
+            movies={movies}
+            searching={searching}
+            searched={searched}
+            error={searchError}
+            savedIds={savedIds}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+          />
+        )}
+
+        {view === 'watchlist' && (
+          <WatchlistPage
+            movies={watchlist}
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+          />
+        )}
+
+        {view === 'about' && <AboutPage />}
+      </main>
+    </>
   )
 }
 

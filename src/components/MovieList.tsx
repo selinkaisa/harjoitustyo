@@ -10,23 +10,26 @@ type MovieListProps = {
 
 export function MovieList({ movies, savedIds, onAdd, onRemove }: MovieListProps) {
   return (
-    <ul style={{ listStyle: "none", padding: 0 }}>
+    <ul className="movie-list">
       {movies.map((movie) => {
         const isSaved = savedIds.has(movie.id);
 
         return (
-          <li key={movie.id} style={{ display: "flex", gap: "1rem", marginBottom: "1.5rem" }}>
+          <li key={movie.id} className="movie-card">
             {movie.poster_path ? (
               <img
+                className="poster"
                 src={`${IMAGE_BASE_URL}${movie.poster_path}`}
                 alt={`Juliste: ${movie.title}`}
-                width="92"
+                width="342"
+                height="513"
+                loading="lazy"
               />
             ) : (
-              <div style={{ width: 92 }}>Ei julistetta</div>
+              <div className="poster poster-missing">Ei julistetta</div>
             )}
 
-            <div>
+            <div className="movie-info">
               <h3>
                 {movie.title} ({movie.release_date?.slice(0, 4) || "?"})
               </h3>
