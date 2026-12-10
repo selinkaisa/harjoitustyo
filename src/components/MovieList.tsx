@@ -38,11 +38,11 @@ export function MovieList({ movies, savedIds, onAdd, onRemove }: MovieListProps)
 
               {isSaved ? (
                 <button type="button" onClick={() => onRemove(movie.id)}>
-                  Poista lukulistalta
+                  Poista katsomislistalta
                 </button>
               ) : (
                 <button type="button" onClick={() => onAdd(movie)}>
-                  Lisää lukulistalle
+                  Lisää katsomislistalle
                 </button>
               )}
             </div>

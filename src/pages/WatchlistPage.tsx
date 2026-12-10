@@ -15,7 +15,7 @@ export function WatchlistPage({ movies, onAdd, onRemove }: WatchlistPageProps) {
       <h1>Oma lukulista</h1>
 
       {movies.length === 0 && (
-        <p>Lukulistasi on tyhjä. Hae elokuvia ja lisää ne listalle.</p>
+        <p>Katsomislistasi on tyhjä. Hae elokuvia ja lisää ne listalle.</p>
       )}
 
       <MovieList
